@@ -1,5 +1,5 @@
 import express from 'express';
-
+import {errorMiddleware} from "./middleware/errorMiddleware.js"
 export const app = express();
 import cors from 'cors';
 import { config } from 'dotenv';
@@ -21,3 +21,4 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 connectDB();
+app.use(errorMiddleware)
