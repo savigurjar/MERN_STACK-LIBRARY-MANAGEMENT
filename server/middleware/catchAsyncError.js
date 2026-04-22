@@ -1,5 +1,4 @@
-export const catchAsyncError = (theFunc) => (req, res, next) => {
-    return (req, res, next) => {
-        Promise.resolve(theFunc(req, res, next)).catch(next);
-    }
-}
+// ================== middleware/catchAsyncError.js ==================
+export const catchAsyncError = (func) => (req, res, next) => {
+    Promise.resolve(func(req, res, next)).catch(next);
+};
